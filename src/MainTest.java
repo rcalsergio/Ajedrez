@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.Assert.assertArrayEquals;
 
 class MainTest {
 
@@ -105,6 +106,40 @@ class MainTest {
         };
         int[][] resultadoActual2 = Main.movimientoTorre(0, 7);
         assertArrayEquals(resultadoEsperado2, resultadoActual2);
+    }
+
+    @Test
+    void movimientoRey() {
+        int[][] resultadoEsperado = {
+            {0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 1, 1, 1, 0, 0, 0, 0},
+            {0, 1, 0, 1, 0, 0, 0, 0},
+            {0, 1, 1, 1, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0}
+        };
+        int[][] resultadoActual = Main.movimientoRey(2, 2);
+        assertArrayEquals(resultadoEsperado, resultadoActual);
+
+    }
+
+    @Test
+    void movimientoReina() {
+        int[][] resultadoEsperado = {
+            {1, 0, 0, 1, 0, 0, 1, 0},
+            {0, 1, 0, 1, 0, 1, 0, 0},
+            {0, 0, 1, 1, 1, 0, 0, 0},
+            {1, 1, 1, 0, 1, 1, 1, 1},
+            {0, 0, 1, 1, 1, 0, 0, 0},
+            {0, 1, 0, 1, 0, 1, 0, 0},
+            {1, 0, 0, 1, 0, 0, 1, 0},
+            {0, 0, 0, 1, 0, 0, 0, 1}
+        };
+        int[][] resultadoActual = Main.movimientoReina(3, 3);
+        assertArrayEquals(resultadoEsperado, resultadoActual);
+
     }
 
 }
