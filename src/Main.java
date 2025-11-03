@@ -27,12 +27,23 @@ public class Main {
     public static int[][] movimientoAlfil(int fila, int columna) {
         int[][] tablero = new int[8][8];
 
+        int[][] direcciones = {
+                {1, 1},
+                {1, -1},
+                {-1, 1},
+                {-1, -1}
+        };
 
+        for (int[] dir : direcciones) {
+            int nuevaFila = fila + dir[0];
+            int nuevaColumna = columna + dir[1];
 
-
-
-
-
+            while (nuevaFila >= 0 && nuevaFila < 8 && nuevaColumna >= 0 && nuevaColumna < 8) {
+                tablero[nuevaFila][nuevaColumna] = 1;
+                nuevaFila = nuevaFila + dir[0];
+                nuevaColumna = nuevaColumna + dir[1];
+            }
+        }
 
         return tablero;
     }
